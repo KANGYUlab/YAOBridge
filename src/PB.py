@@ -38,8 +38,8 @@ def main(arglist=None):
     # 获取当前 PB.py 所在的目录，即 .../site-packages/src/
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     # 建立区间树
-    single_yao_2_hg38_trees,single_hg38_2_yao_trees = build_accurate_bidirectional_trees(BASE_DIR+"/data/map1v1_left_align.chain") 
-    mul_yao_2_hg38_trees, mul_hg38_2_yao_trees = build_accurate_bidirectional_trees(BASE_DIR+"/data/map1vn_left_align.chain")
+    single_yao_2_hg38_trees,single_hg38_2_yao_trees = build_accurate_bidirectional_trees(BASE_DIR+"/data/map1v1.pb.chain") 
+    mul_yao_2_hg38_trees, mul_hg38_2_yao_trees = build_accurate_bidirectional_trees(BASE_DIR+"/data/map1vn.pb.chain")
     # 预设的染色体映射（建议放在脚本顶部）
     args = get_args(arglist)
     if args.command == 'liftpos':
@@ -284,13 +284,13 @@ def main(arglist=None):
                         pos_list.extend(yao_pos)
                     if len(pos_list)==2 and pos_list[0][0]!=pos_list[1][0]:
                         try:
-                            pos1=yao_pos[0][2]+1
+                            pos1=pos_list[0][2]+1
                         except:
-                            pos1=yao_pos[0][2]
+                            pos1=pos_list[0][2]
                         try:
-                            pos2=yao_pos[1][2]+1
+                            pos2=pos_list[1][2]+1
                         except:
-                            pos2=yao_pos[1][2]
+                            pos2=pos_list[1][2]
                         bedstrand=pos_list[0][3]
                         newchrom=pos_list[0][1]
                         score=str(pos_list[0][4])
@@ -306,17 +306,17 @@ def main(arglist=None):
                         yao_pos=mul_bed_query_2_ref(bed,hit)
                         if len(yao_pos)==2 and yao_pos[0][0]!=yao_pos[1][0]:
                             try:
-                                pos1=yao_pos[0][2]+1
+                                pos1=pos_list[0][2]+1
                             except:
-                                pos1=yao_pos[0][2]
+                                pos1=pos_list[0][2]
                             try:
-                                pos2=yao_pos[1][2]+1
+                                pos2=pos_list[1][2]+1
                             except:
-                                pos2=yao_pos[1][2]
-                            bedstrand=yao_pos[0][3]
-                            score=str(yao_pos[0][4])
-                            level=yao_pos[0][5]
-                            newchrom=yao_pos[0][1]
+                                pos2=pos_list[1][2]
+                            bedstrand=pos_list[0][3]
+                            score=str(pos_list[0][4])
+                            level=pos_list[0][5]
+                            newchrom=pos_list[0][1]
                             # if type(pos1) == str or type(pos2) == str:
                             if clean_pos(pos1)<clean_pos(pos2):
                                 f2.write("\t".join([chrom,str(start+1),str(end+1),newchrom, str(pos1),str(pos2),bedstrand,score,level,*datalist])+"\n")  
@@ -324,7 +324,6 @@ def main(arglist=None):
                                 f2.write("\t".join([chrom,str(start+1),str(end+1),newchrom, str(pos2),str(pos1),bedstrand,score,level,*datalist])+"\n")  
                         else:
                             f3.write("\t".join([chrom,str(start+1),str(end+1),str(yao_pos),*datalist])+"\n") 
-
 
 
 if __name__ == '__main__':
